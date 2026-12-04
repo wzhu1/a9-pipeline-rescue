@@ -56,6 +56,9 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read      # checkout
+      id-token: write     # OIDC token for the keyless Google login
     outputs:
       image: ${{ steps.push.outputs.image }}
     steps:
@@ -85,6 +88,8 @@ jobs:
     name: Deploy dev
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write     # OIDC token for the keyless Google login
     environment:
       name: dev
       url: ${{ steps.deploy.outputs.url }}
@@ -118,6 +123,8 @@ jobs:
     name: Deploy prod (needs approval)
     needs: [build, deploy-dev]
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write     # OIDC token for the keyless Google login
     environment:
       name: production
       url: ${{ steps.deploy.outputs.url }}
