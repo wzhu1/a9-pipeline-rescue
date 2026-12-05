@@ -126,7 +126,7 @@ jobs:
     permissions:
       id-token: write     # OIDC token for the keyless Google login
     environment:
-      name: production
+      name: prod
       url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: google-github-actions/auth@v2
