@@ -112,6 +112,7 @@ def logout():
     return redirect(url_for("login"))
 
 @app.route("/healthz")
+@app.route("/health")  # Cloud Run reserves some paths ending in "z" (incl. /healthz), so probes use /health
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
 
